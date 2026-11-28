@@ -1,3 +1,15 @@
+import path from 'node:path'; 
+import { Worker } from 'node:worker_threads'; 
+ 
+function raportWWatku(ms) { 
+  return new Promise((resolve, reject) => { 
+    const plik = path.join(import.meta.dirname, 'raport-worker.js'); 
+    const watek = new Worker(plik, { workerData: { ms } }); 
+    watek.once('message', resolve); 
+    watek.once('error', reject); 
+  }); 
+} 
+
 import http from 'node:http';
 import fs from 'node:fs/promises';
 
